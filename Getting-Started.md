@@ -1,1 +1,20 @@
-Content TBD
+# Adding maven dependency
+The first step to getting started with Zucchini is to include it as a dependency in your `pom.xml` file.  Zucchini is available publicly in the maven central repo - you can include it in your pom as a dependency by adding the following:
+
+    <dependency>
+      <groupId>com.comcast.zucchini</groupId>
+      <artifactId>zucchini</artifactId>
+    </dependency>
+
+# Create test runner
+Zucchini provides an abstract class, `AbstractZucchiniTest` which you should implement in your code base.  The two most important parts of this class are the `cucumberoptions` annotation and the `public List<TestContext> getTestContexts()` method
+
+## CucumberOptions
+Cucumber options is where you tell zucchini where your feature files and glue code live.  Note that this annotation is exactly the CucumberOptions annotation from cucumber-jvm.  For details on the available cucumber options, please see the documentation [here](http://cucumber.github.io/api/cucumber/jvm/javadoc/cucumber/api/CucumberOptions.html)
+
+## getTestContexts()
+This method must be implemented and is how zucchini knows what needs to run in parallel
+
+more details TBD
+
+Next Topic : [[The Test Context][test-context]]
