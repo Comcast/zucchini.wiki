@@ -15,4 +15,4 @@ Cucumber options is where you tell zucchini where your feature files and glue co
 ## getTestContexts()
 This method must be implemented and is how zucchini knows what needs to run in parallel.  It is in this section where the test author would instantiate java objects which the tests can use to interact with the device under test (Selenium Webdriver instances, for example), insert them into a construct called the TestContext, and return a list of TestContexts for zucchini to run against in parallel. We will go into more detail in the next section on what the TestContext is and how it is used.  
 
-Next Topic : [[The Test Context][the-test-context]]
+Next Topic : [[The Test Context|The-Test-Context]]
