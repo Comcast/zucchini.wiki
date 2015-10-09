@@ -7,13 +7,14 @@ The test context can be accessed programmatically at any point in the zucchini l
 
 Under normal circumstances, zucchini glue code should include a retrieval of the java object representing the device under test as the first step in the code.  For example:
 
+```java
     @When("^i do something cool$")
     public void loadTheHomePage() {
         // Get the WebDriver object out of the TestContext
         WebDriver webDriverObj = TestContext.getCurrent().get("browser");
         webDriverObj.doSomethingCool();
     }
-
+```
 # Storing java objects in the test context
 The test context can also be used as a way to persist data across steps and their associated glue code (including between separate classes!)
 
@@ -22,6 +23,7 @@ To write data into the test context, simply call:
 
 Writing data into the test context is especially helpful for situations where your execution and verification steps can be done in the same step but, for clarity of understanding in the feature file, you need to break them up into separate steps.  For example:
 
+```java
     @When("^i do something cool$")
     public void loadTheHomePage() {
         // Get the WebDriver object out of the TestContext
@@ -37,6 +39,7 @@ Writing data into the test context is especially helpful for situations where yo
         Boolean somethingCoolHappened = TestContext.getCurrent().get("do-something-cool-result");
         Assert.assertTrue(somethingCoolHappened,"Something cool didnt happen, better luck next time");
     }
+```
 
 Additionally, application state can be persisted throughout the test context by writing it to the test context.  This type of activity should be done with caution as it starts to couple methods in the glue code, which is an anti-pattern in cucumber test authoring.
 
